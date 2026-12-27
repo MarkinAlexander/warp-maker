@@ -1,0 +1,8 @@
+# Windows-скрипты должны всегда иметь CRLF в рабочей копии и в релизном zip,
+# независимо от настроек git у сборщика
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.md   text
+LICENSE          text
+.gitignore       text
+*.yml            text

@@ -18,6 +18,10 @@ param(
     [switch]$Yes              # не задавать вопросов, брать значения по умолчанию
 )
 
+# Версия warp-maker. Меняется вместе с тегом v<версия> в репозитории:
+# CI сверяет тег с этой строкой и не соберёт релиз при несовпадении.
+$ScriptVersion = '0.1.0'
+
 $ErrorActionPreference = 'Stop'
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch {}
 try {
@@ -882,6 +886,7 @@ function Invoke-FamilyFlow {
 
 # ------------------------------- меню ----------------------------------------
 function Show-Status {
+    Write-Host ("  warp-maker v$ScriptVersion") -ForegroundColor DarkGray
     Write-Step 'warpscout'
     $v = Get-ScoutVersion
     if ($v) {
@@ -992,7 +997,7 @@ function Show-SettingsMenu {
 function Show-Menu {
     while ($true) {
         Write-Host ''
-        Write-Host '==================== WARP-MAKER ====================' -ForegroundColor Cyan
+        Write-Host ("==================== WARP-MAKER v$ScriptVersion ====================") -ForegroundColor Cyan
         Write-Host ' VPN одной кнопкой: warpscout + AmneziaWG' -ForegroundColor Cyan
         Write-Host ' (в любом подменю 0 = назад/отмена)' -ForegroundColor DarkGray
         Write-Host '----------------------------------------------------'
@@ -1116,5 +1121,6 @@ switch ($Action) {
     }
     'trace' { [void](Show-Trace) }
     'ui'    { [void](Show-AWGWindow) }
+    'version' { Write-Host "warp-maker v$ScriptVersion" }
     default { Show-Menu }
 }
