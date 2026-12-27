@@ -1,0 +1,11 @@
+# Личные данные: никогда не заливать
+accounts/
+configs/
+reports/
+тестовые аккаунты/
+warp-maker-settings.json
+
+# Скачиваемые/собираемые артефакты
+warpscout.exe
+*.zip
+_dl/
